@@ -15,7 +15,7 @@
 
 # Quartus Prime: Generate Tcl File for Project
 # File: top.tcl
-# Generated on: Mon Mar 16 00:27:08 2026
+# Generated on: Mon Oct 12 09:45:53 2026
 
 # Load Quartus Prime Tcl Project package
 package require ::quartus::project
@@ -44,7 +44,7 @@ if {$make_assignments} {
 	set_global_assignment -name TOP_LEVEL_ENTITY top
 	set_global_assignment -name ORIGINAL_QUARTUS_VERSION 23.4.0
 	set_global_assignment -name PROJECT_CREATION_TIME_DATE "03:11:18  OCTOBER 15, 2023"
-	set_global_assignment -name LAST_QUARTUS_VERSION "26.1.1 Pro Edition"
+	set_global_assignment -name LAST_QUARTUS_VERSION "26.3.1 Pro Edition"
 	set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
 	set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
 	set_global_assignment -name MAX_CORE_JUNCTION_TEMP 100
@@ -69,6 +69,13 @@ if {$make_assignments} {
 	set_global_assignment -name SIGNALTAP_FILE stp1.stp
 	set_global_assignment -name IP_FILE reset_release.ip
 	set_global_assignment -name IP_FILE iopll.ip
+	set_global_assignment -name VDS_FILE src/vds/qsys_agent/qsys_agent.vds -tag "vds::qsys_agent"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_agent/ip/qsys_agent_clock_in.ip -tag "vds::qsys_agent"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_agent/ip/qsys_agent_i2cslave_to_avlmm_bridge_0.ip -tag "vds::qsys_agent"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_agent/ip/qsys_agent_intel_onchip_memory_1.ip -tag "vds::qsys_agent"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_agent/ip/qsys_agent_master_0.ip -tag "vds::qsys_agent"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_agent/ip/qsys_agent_reset_bridge_0.ip -tag "vds::qsys_agent"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_agent/ip/qsys_agent_spi_slave_to_avalon_mm_master_bridge_0.ip -tag "vds::qsys_agent"
 	set_global_assignment -name VDS_FILE src/vds/qsys_top/qsys_top.vds -tag "vds::qsys_top"
 	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_address_span_extender_0.ip -tag "vds::qsys_top"
 	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_clock_in.ip -tag "vds::qsys_top"
@@ -80,22 +87,15 @@ if {$make_assignments} {
 	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_intel_niosv_g_0.ip -tag "vds::qsys_top"
 	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_jtag_uart_0.ip -tag "vds::qsys_top"
 	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_msgdma_0.ip -tag "vds::qsys_top"
-	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_intel_onchip_memory_0.ip -tag "vds::qsys_top"
-	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_intel_onchip_memory_2.ip -tag "vds::qsys_top"
-	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_intel_onchip_memory_1.ip -tag "vds::qsys_top"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_ocm_boot_niosv.ip -tag "vds::qsys_top"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_ocm_read_dma_write.ip -tag "vds::qsys_top"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_ocm_write_dma_read.ip -tag "vds::qsys_top"
 	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_pio_0.ip -tag "vds::qsys_top"
 	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_pio_1.ip -tag "vds::qsys_top"
 	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_reset_bridge_0.ip -tag "vds::qsys_top"
 	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_spi_0.ip -tag "vds::qsys_top"
 	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_sysid_qsys_0.ip -tag "vds::qsys_top"
 	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_timer_0.ip -tag "vds::qsys_top"
-	set_global_assignment -name VDS_FILE src/vds/qsys_agent/qsys_agent.vds -tag "vds::qsys_agent"
-	set_global_assignment -name VDS_IP_FILE src/vds/qsys_agent/ip/qsys_agent_clock_in.ip -tag "vds::qsys_agent"
-	set_global_assignment -name VDS_IP_FILE src/vds/qsys_agent/ip/qsys_agent_i2cslave_to_avlmm_bridge_0.ip -tag "vds::qsys_agent"
-	set_global_assignment -name VDS_IP_FILE src/vds/qsys_agent/ip/qsys_agent_intel_onchip_memory_1.ip -tag "vds::qsys_agent"
-	set_global_assignment -name VDS_IP_FILE src/vds/qsys_agent/ip/qsys_agent_master_0.ip -tag "vds::qsys_agent"
-	set_global_assignment -name VDS_IP_FILE src/vds/qsys_agent/ip/qsys_agent_reset_bridge_0.ip -tag "vds::qsys_agent"
-	set_global_assignment -name VDS_IP_FILE src/vds/qsys_agent/ip/qsys_agent_spi_slave_to_avalon_mm_master_bridge_0.ip -tag "vds::qsys_agent"
 	set_location_assignment PIN_BM71 -to clk
 	set_instance_assignment -name IO_STANDARD "1.1V TRUE DIFFERENTIAL SIGNALING" -to clk -entity top
 	# IOBANK_5A

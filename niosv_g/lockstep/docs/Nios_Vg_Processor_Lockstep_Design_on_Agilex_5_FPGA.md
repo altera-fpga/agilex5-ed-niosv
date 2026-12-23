@@ -6,7 +6,7 @@ Nios® V/g Processor-based Lockstep example design on the Agilex® 5 FPGA.
 
 This design demonstrates the working of NiosV/g lockstep feature through the standard fail safe control mechanism using by injecting root faults and reading alarms with Nios® V/m as the system supervisor on Agilex™ 5 FPGA E-Series 065B Premium Development Kit (ES1) DK-A5E065BB32AES1.
 
-![image](https://github.com/altera-fpga/agilex5-ed-niosv/blob/rel/26.1.1/niosv_g/lockstep/img/block_diagram.png)
+![image](https://github.com/altera-fpga/agilex5-ed-niosv/blob/rel/26.3.1/niosv_g/lockstep/img/block_diagram.png)
 
 ## Project Details
 
@@ -14,28 +14,28 @@ This design demonstrates the working of NiosV/g lockstep feature through the sta
 - **Source**: Github
 - **Design Support**: CTH
 - **Family**: Agilex 5
-- **Quartus Version**: 26.1.1
+- **Quartus Version**: 26.3.1
 - **Development Kit**: Agilex 5 FPGA E-Series 065B Premium Development Kit DK-A5E065BB32AES1
 - **Device Part**: A5ED065BB32AE6SR0
 - **Design Package**: agilex5_niosv_g_lockstep.zip
 - **Category**: Nios V
-- **URL**: https://github.com/altera-fpga/agilex5-ed-niosv/blob/rel/26.1.1/niosv_g/lockstep/
-- **downloadURL**: https://github.com/altera-fpga/agilex5-ed-niosv/releases/download/26.1.1/agilex5_niosv_g_lockstep.zip
+- **URL**: https://github.com/altera-fpga/agilex5-ed-niosv/blob/rel/26.3.1/niosv_g/lockstep/
+- **downloadURL**: https://github.com/altera-fpga/agilex5-ed-niosv/releases/download/26.3.1/agilex5_niosv_g_lockstep.zip
 
 ## Documentations
 
 - **Title**: Design Document
-**URL**: https://github.com/altera-fpga/agilex5-ed-niosv/blob/rel/26.1.1/niosv_g/lockstep/docs/Nios_Vg_Processor_Lockstep_Design_on_Agilex_5_FPGA.md
+**URL**: https://github.com/altera-fpga/agilex5-ed-niosv/blob/rel/26.3.1/niosv_g/lockstep/docs/Nios_Vg_Processor_Lockstep_Design_on_Agilex_5_FPGA.md
 
 ### Prerequisites
 
- -  Agilex® 7 FPGA F-Series Development Kit, ordering code DK-DEV-AGF014EA. Refer to the board documentation for more information about the development kit.
+ - Agilex™ 5 FPGA and SoC E-Series Premium Development Kit, ordering code DK-A5E065BB32AEA. Refer to the board documentation for more information about the development kit.
  - Mini and Micro USB Cable. Included with the development kit.
  
 ### Release Contents  
 
 #### Binaries
- - Prebuilt binaries are located [here](https://github.com/altera-fpga/agilex5-ed-niosv/blob/rel/26.1.1/niosv_g/lockstep/ready_to_test).
+ - Prebuilt binaries are located [here](https://github.com/altera-fpga/agilex5-ed-niosv/blob/rel/26.3.1/niosv_g/lockstep/ready_to_test).
  - The sof and elf files required to run the design can be found in "ready_to_test" folder 
  - Program the sof and download the elf file on board
 
@@ -98,10 +98,10 @@ This design demonstrates the working of NiosV/g lockstep feature through the sta
 #### Tools Download and Installation
 1. Quartus Prime Pro
 
- - Download the Quartus® Prime Pro Edition software version 26.1.1 from the FPGA Software Download Center webpage of the Intel website. Follow the on-screen instructions to complete the installation process. Choose an installation directory that is relative to the Quartus® Prime Pro Edition software installation directory.
+ - Download the Quartus® Prime Pro Edition software version 26.3.1 from the FPGA Software Download Center webpage of the Intel website. Follow the on-screen instructions to complete the installation process. Choose an installation directory that is relative to the Quartus® Prime Pro Edition software installation directory.
  - Set up the Quartus tools in the PATH, so they are accessible without full path.
 ```console
-export QUARTUS_ROOTDIR=~/intelFPGA_pro/26.1.1/quartus/
+export QUARTUS_ROOTDIR=~/altera_pro/26.3.1/quartus/
 export PATH=$QUARTUS_ROOTDIR/bin:$QUARTUS_ROOTDIR/linux64:$QUARTUS_ROOTDIR/../qsys/bin:$PATH
 ```
 # Getting Started

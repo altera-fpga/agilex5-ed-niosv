@@ -1,4 +1,3 @@
-
 # Agilex 5 FPGA - TinyML LiteRT Example Design Example on Nios® V/g Processor 
 
 Nios® V/g Processor-based TinyML LiteRT example design on the Agilex® 5 FPGA.
@@ -7,7 +6,7 @@ Nios® V/g Processor-based TinyML LiteRT example design on the Agilex® 5 FPGA.
 
 This design demonstrates the TinyML application using LiteRT for microcontrollers software with Nios® V/g processor in the Agilex™ 5 FPGA E-Series 065B Premium Development Kit (ES1) DK-A5E065BB32AES1. 
 
-![image](https://github.com/altera-fpga/agilex5-ed-niosv/blob/rel/26.1.1/niosv_g/tinyml_liteRT/img/block_diagram.png)
+![image](https://github.com/altera-fpga/agilex5-ed-niosv/blob/rel/26.3.1/niosv_g/tinyml_liteRT/img/block_diagram.png)
 
 ## Project Details
 
@@ -15,18 +14,18 @@ This design demonstrates the TinyML application using LiteRT for microcontroller
 * **Source**: Github
 * **Design Support**: CTH
 * **Family**: Agilex 5
-* **Quartus Version**: 26.1.1
+* **Quartus Version**: 26.3.1
 * **Development Kit**: Agilex 5 FPGA E*Series 065B Premium Development Kit DK*A5E065BB32AES1
 * **Device Part**: A5ED065BB32AE6SR0
 * **Design Package**: agilex5_niosv_g_tinyml_liteRT.zip
 * **Category**: AI
-* **URL**: https://github.com/altera-fpga/agilex5-ed-niosv/tree/rel/26.1.1/niosv_g/tinyml_liteRT
-* **downloadURL**:https://github.com/altera-fpga/agilex5-ed-niosv/releases/download/26.1.1/agilex5_niosv_g_tinyml_liteRT.zip
+* **URL**: https://github.com/altera-fpga/agilex5-ed-niosv/tree/rel/26.3.1/niosv_g/tinyml_liteRT
+* **downloadURL**:https://github.com/altera-fpga/agilex5-ed-niosv/releases/download/26.3.1/agilex5_niosv_g_tinyml_liteRT.zip
 
 ## Documentation
 
 * **Title**: Design Document 
-* **URL**:   https://github.com/altera-fpga/agilex5-ed-niosv/blob/rel/26.1.1/niosv_g/tinyml_liteRT/img/block_diagram.png
+* **URL**:   https://github.com/altera-fpga/agilex5-ed-niosv/blob/rel/26.3.1/niosv_g/tinyml_liteRT/img/block_diagram.png
 
 # Getting Started
 

@@ -1,4 +1,4 @@
-# Copyright (C) 2025  Altera Corporation. All rights reserved.
+# Copyright (C) 2026  Altera Corporation. All rights reserved.
 # Your use of Altera Corporation's design tools, logic functions 
 # and other software and tools, and any partner logic 
 # functions, and any output files from any of the foregoing 
@@ -15,7 +15,7 @@
 
 # Quartus Prime: Generate Tcl File for Project
 # File: top.tcl
-# Generated on: Tue Jul 29 00:59:02 2025
+# Generated on: Tue Sep 29 07:57:09 2026
 
 # Load Quartus Prime Tcl Project package
 package require ::quartus::project
@@ -44,7 +44,7 @@ if {$make_assignments} {
 	set_global_assignment -name TOP_LEVEL_ENTITY top
 	set_global_assignment -name ORIGINAL_QUARTUS_VERSION 17.1.0
 	set_global_assignment -name PROJECT_CREATION_TIME_DATE "20:40:19  NOVEMBER 23, 2017"
-	set_global_assignment -name LAST_QUARTUS_VERSION "25.3.0 Pro Edition"
+	set_global_assignment -name LAST_QUARTUS_VERSION "26.3.0 Pro Edition"
 	set_global_assignment -name FAMILY "Agilex 5"
 	set_global_assignment -name DEVICE A5ED065BB32AE6SR0
 	set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
@@ -66,24 +66,31 @@ if {$make_assignments} {
 	set_global_assignment -name BOARD "Agilex 5 FPGA E-Series 065B Premium Development Kit DK-A5E065BB32AES1"
 	set_global_assignment -name POWER_THERMAL_SOLVER_MODE FIND_MAX_TJ
 	set_global_assignment -name ENABLE_SIGNALTAP ON
-	set_global_assignment -name USE_SIGNALTAP_FILE stp1.stp
+	set_global_assignment -name SEED 1
+	set_global_assignment -name SDC_FILE jtag.sdc
 	set_global_assignment -name IP_FILE sys_pll.ip
 	set_global_assignment -name VERILOG_FILE top.v
 	set_global_assignment -name SDC_FILE top.sdc
-	set_global_assignment -name QSYS_FILE qsys_top.qsys
-	set_global_assignment -name IP_FILE ip/qsys_top/qsys_top_intel_onchip_memory_0.ip
-	set_global_assignment -name IP_FILE ip/qsys_top/qsys_top_intel_onchip_memory_1.ip
-	set_global_assignment -name IP_FILE ip/qsys_top/qsys_top_jtag_uart_0.ip
-	set_global_assignment -name IP_FILE ip/qsys_top/qsys_top_sysid_qsys_0.ip
-	set_global_assignment -name IP_FILE ip/qsys_top/qsys_top_clock_bridge_0.ip
 	set_global_assignment -name IP_FILE reset_release.ip
-	set_global_assignment -name IP_FILE ip/qsys_top/qsys_top_reset_bridge_0.ip
-	set_global_assignment -name IP_FILE ip/qsys_top/qsys_top_intel_eth_tse_0.ip
-	set_global_assignment -name IP_FILE ip/qsys_top/qsys_top_msgdma_0.ip
 	set_global_assignment -name IP_FILE issp.ip
-	set_global_assignment -name IP_FILE ip/qsys_top/qsys_top_msgdma_1.ip
-	set_global_assignment -name IP_FILE ip/qsys_top/qsys_top_intel_niosv_g_0.ip
-	set_global_assignment -name IP_FILE ip/qsys_top/qsys_top_pio_0.ip
+	set_global_assignment -name VDS_FILE src/vds/qsys_top/qsys_top.vds -tag "vds::qsys_top"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_intel_onchip_memory_2.ip -tag "vds::qsys_top"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_clock_bridge_0.ip -tag "vds::qsys_top"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_intel_niosv_g_0.ip -tag "vds::qsys_top"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_reset_bridge_0.ip -tag "vds::qsys_top"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_intel_onchip_memory_1.ip -tag "vds::qsys_top"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_intel_onchip_memory_0.ip -tag "vds::qsys_top"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_jtag_uart_0.ip -tag "vds::qsys_top"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_pio_0.ip -tag "vds::qsys_top"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_sysid_qsys_0.ip -tag "vds::qsys_top"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_intel_eth_tse_0.ip -tag "vds::qsys_top"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_msgdma_1.ip -tag "vds::qsys_top"
+	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_msgdma_0.ip -tag "vds::qsys_top"
+	# Use High Performance Effort optimization mode when optimizing for performance. Superior Performance with Maximum Placement Effort optimization mode has been deprecated and will be removed in 27.1.1.
+	set_global_assignment -name OPTIMIZATION_MODE "HIGH PERFORMANCE EFFORT" -comment "Use High Performance Effort optimization mode when optimizing for performance. Superior Performance with Maximum Placement Effort optimization mode has been deprecated and will be removed in 27.1.1."
+	set_global_assignment -name OPTIMIZATION_TECHNIQUE SPEED
+	set_global_assignment -name MUX_RESTRUCTURE OFF
+	set_global_assignment -name GLOBAL_PLACEMENT_EFFORT "MAXIMUM EFFORT"
 	set_instance_assignment -name PARTITION_COLOUR 4289977599 -to top -entity top
 	set_instance_assignment -name PARTITION_COLOUR 4285964287 -to auto_fab_0 -entity top
 	set_location_assignment PIN_BM71 -to CLK_125M
