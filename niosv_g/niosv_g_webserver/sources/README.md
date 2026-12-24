@@ -170,12 +170,15 @@ juart-terminal -d 1 -c 1 -i 0
 ## Steps to run the application:
 
 Once the application binaries are downloaded (See section 3.d for the steps), follow the steps below to start the HTTP client on the link partner:
-	1. Invoke the HTML code (present under ready_to_test folder of the repository) in browser on the link partner
-		Ex: google-chrome http_client.html
-	Note: If you are using any other browser, please use the respective browser command to invoke the HTML page
-    
-	2. Click Connect on the Client Web Page. Observe the HTTP Link going ON from OFF.
-	3. Choose the pattern you want to generate and click on Capture button. View the generated pattern on the Image Output window of the Web client.
-	4. For continuous capture of the pattern (Clock Pattern), Click on Start Capture and observe the clock pattern running continuously.
-    5. To close the connection, click on Disconnect button.
+	
+1. Invoke the HTML code (present under ready_to_test folder of the repository) in browser on the link partner
+		
+    Ex: google-chrome http_client.html
+
+    Note: If you are using any other browser, please use the respective browser command to invoke the HTML page
+
+2. Click Connect on the Client Web Page. Observe the HTTP Link going ON from OFF.
+3. Choose the pattern you want to generate and click on Capture button. View the generated pattern on the Image Output window of the Web client.
+4. For continuous capture of the pattern (Clock Pattern), Click on Start Capture and observe the clock pattern running continuously.
+5. To close the connection, click on Disconnect button.
 
