@@ -1,0 +1,819 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Frame Control</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f6f8;
+      color: #222;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) minmax(240px, 36vh);
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+    }
+
+    .main-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+      gap: 20px;
+      padding: 24px;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .display-panel,
+    .controls-panel {
+      min-width: 0;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .controls-panel {
+      padding-top: 32px;
+    }
+
+    .right-panel {
+      background: #111;
+      color: #00ff88;
+      border-top: 4px solid #222;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .title {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .section {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .section h2 {
+      margin-bottom: 16px;
+      font-size: 20px;
+      color: #333;
+    }
+
+    .status-row,
+    .frame-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: #fafafa;
+    }
+
+    .label {
+      font-weight: bold;
+      min-width: 100px;
+    }
+
+    .frame-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .frame-mode-select {
+      min-width: 84px;
+      height: 38px;
+      padding: 0 10px;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      background: #fff;
+      color: #222;
+      font-size: 14px;
+    }
+
+    .status-indicator {
+      min-width: 90px;
+      text-align: center;
+      padding: 8px 14px;
+      border-radius: 20px;
+      color: #fff;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .on { background: #28a745; }
+    .off { background: #dc3545; }
+
+    .btn {
+      border: none;
+      outline: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .btn:disabled {
+      background: #b5b5b5 !important;
+      color: #666 !important;
+      cursor: not-allowed;
+      transform: none;
+      opacity: 1;
+    }
+
+    .btn-connect { background: #fd7e14; color: #fff; }
+    .btn-toggle { background: #007bff; color: #fff; }
+    .btn-capture-idle { background: #28a745; color: #fff; }
+    .btn-capture-active { background: #dc3545; color: #fff; }
+
+    .clock-control {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      border: 2px solid #333;
+      border-radius: 50%;
+      background: #dc3545;
+      cursor: pointer;
+      box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.25);
+    }
+
+    .clock-control.is-on {
+      background: #28a745;
+    }
+
+    .clock-control:focus-visible {
+      outline: 3px solid #222;
+      outline-offset: 3px;
+    }
+
+    .terminal-header {
+      padding: 16px 18px;
+      background: #1b1b1b;
+      border-bottom: 1px solid #333;
+      font-size: 18px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .terminal {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .log-entry { margin-bottom: 8px; }
+    .log-time { color: #8ab4f8; }
+    .log-info { color: #00ff88; }
+    .log-error { color: #ff6b6b; }
+
+    .small-note {
+      margin-top: 8px;
+      color: #666;
+      font-size: 13px;
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      min-width: 0;
+      overflow: auto;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: #000;
+      padding: 8px;
+    }
+
+    #hdmiCanvas {
+      display: block;
+      width: 100%;
+      max-width: 1280px;
+      height: auto;
+      background: #000;
+    }
+
+    @media (max-width: 900px) {
+      body { overflow-y: auto; }
+      .container {
+        display: block;
+        height: auto;
+      }
+      .main-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .display-panel,
+      .controls-panel { overflow: visible; }
+      .controls-panel { padding-top: 0; }
+      .right-panel {
+        height: 40vh;
+        min-height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="main-panel">
+      <div class="display-panel">
+        <div class="title">Image Frame Control</div>
+        <div class="section">
+          <h2>Image Output</h2>
+          <div class="canvas-wrap">
+            <canvas id="hdmiCanvas" width="1280" height="720"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="section">
+          <h2>Connection Control</h2>
+          <div class="status-row">
+            <div class="label">HTTP Link</div>
+            <div id="socketStatus" class="status-indicator off">OFF</div>
+            <button id="socketToggleBtn" class="btn btn-connect">Connect</button>
+          </div>
+          <div class="small-note">
+            Target host: <b>10.0.0.1</b>, port: <b>80</b>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Image Frames</h2>
+
+          <div class="frame-row">
+            <div class="label">Clock</div>
+            <div class="frame-actions">
+              <button id="clockIndicator" class="clock-control is-off" type="button" aria-label="Start capture" title="Start capture" onclick="triggerHdmiCapture()" disabled></button>
+              <button class="btn btn-capture-idle hdmi-capture-control" onclick="triggerHdmiCapture()" disabled>Capture</button>
+            </div>
+          </div>
+
+          <div class="frame-row">
+            <div class="label">Bars</div>
+            <div class="frame-actions">
+              <select id="bar1Mode" class="frame-mode-select bar-frame-control" aria-label="Pattern 1 color mode" disabled>
+                <option value="rgb">RGB</option>
+                <option value="bw">BW</option>
+              </select>
+              <button id="bar1CaptureBtn" class="btn btn-toggle bar-frame-control" onclick="captureBarFrame(1)" disabled>Capture</button>
+            </div>
+          </div>
+
+          <div class="frame-row">
+            <div class="label">SDI Pathological</div>
+            <div class="frame-actions">
+              <button id="bar2CaptureBtn" class="btn btn-toggle bar-frame-control" onclick="captureBarFrame(2)" disabled>Capture</button>
+            </div>
+          </div>
+
+          <div class="frame-row">
+            <div class="label">Constant Color</div>
+            <div class="frame-actions">
+              <select id="bar3Mode" class="frame-mode-select bar-frame-control" aria-label="Pattern 3 color" disabled>
+                <option value="red">Red</option>
+                <option value="blue">Blue</option>
+                <option value="green">Green</option>
+              </select>
+              <button id="bar3CaptureBtn" class="btn btn-toggle bar-frame-control" onclick="captureBarFrame(3)" disabled>Capture</button>
+            </div>
+          </div>
+
+          <div class="frame-row">
+            <div class="label">Zone Plate</div>
+            <div class="frame-actions">
+              <button id="bar4CaptureBtn" class="btn btn-toggle bar-frame-control" onclick="captureBarFrame(4)" disabled>Capture </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="terminal-header">Terminal Panel</div>
+      <div id="terminal" class="terminal"></div>
+    </div>
+  </div>
+
+  <script>
+    const HOST = "10.0.0.1";
+    const PORT = 80;
+    const BASE_URL = `http://${HOST}:${PORT}`;
+
+    const FRAME_WIDTH = 1280;
+    const FRAME_HEIGHT = 720;
+    const BYTES_PER_PIXEL = 3;
+    const FRAME_SIZE = FRAME_WIDTH * FRAME_HEIGHT * BYTES_PER_PIXEL;
+
+    let isConnected = false;
+    let hdmiCaptureRunning = false;
+    let hdmiCaptureTaskActive = false;
+    let barCaptureTaskActive = false;
+    const hdmiFrameBuffers = [
+      new Uint8Array(FRAME_SIZE),
+      new Uint8Array(FRAME_SIZE)
+    ];
+    let hdmiFrameBufferIndex = 0;
+
+    /* Server liveness check (/status) */
+    const STATUS_INTERVAL_MS = 500;      // send /status every 0.5 s
+    const STATUS_TIMEOUT_MS = 4000;      // no reply within 4 s => server considered down
+    const DISCONNECT_TIMEOUT_MS = 2000;  // best-effort /disconnect after a failure
+    let statusTimer = null;
+    let statusInFlight = false;
+    let resettingConnection = false;
+    let requestQueue = Promise.resolve(); // serialises requests: the board serves one socket at a time
+    let sessionController = new AbortController(); // aborting it flushes every in-flight/queued request
+
+    const terminal = document.getElementById("terminal");
+    const socketStatus = document.getElementById("socketStatus");
+    const socketToggleBtn = document.getElementById("socketToggleBtn");
+
+    function log(message, type = "info") {
+      const now = new Date();
+      const time = now.toLocaleTimeString();
+      const div = document.createElement("div");
+      div.className = "log-entry";
+      const typeClass = type === "error" ? "log-error" : "log-info";
+      div.innerHTML = `<span class="log-time">[${time}]</span> <span class="${typeClass}">${message}</span>`;
+      terminal.appendChild(div);
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    function updateSocketDisplay() {
+      socketStatus.textContent = isConnected ? "ON" : "OFF";
+      socketStatus.classList.remove("on", "off");
+      socketStatus.classList.add(isConnected ? "on" : "off");
+      socketToggleBtn.textContent = isConnected ? "Disconnect" : "Connect";
+    }
+
+    function setFrameControlsEnabled(enabled) {
+      document.querySelectorAll(".hdmi-capture-control, #clockIndicator")
+        .forEach((control) => {
+          control.disabled = !enabled;
+        });
+      setBarControlsEnabled(enabled && !hdmiCaptureRunning);
+    }
+
+    function setBarControlsEnabled(enabled) {
+      document.querySelectorAll(".bar-frame-control").forEach((control) => {
+        control.disabled = !enabled || barCaptureTaskActive;
+      });
+    }
+
+    function runExclusive(task) {
+      const run = requestQueue.then(task);
+      requestQueue = run.catch(() => {});
+      return run;
+    }
+
+    function httpGet(path) {
+      const signal = sessionController.signal;
+      return runExclusive(() => httpGetNow(path, signal));
+    }
+
+    async function httpGetNow(path, signal) {
+      const response = await fetch(`${BASE_URL}${path}`, {
+        method: "GET",
+        cache: "no-store",
+        signal
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} for ${path}`);
+      }
+
+      return await response.text();
+    }
+
+    function httpGetBinaryInto(path, targetBuffer) {
+      const signal = sessionController.signal;
+      return runExclusive(() => httpGetBinaryIntoNow(path, targetBuffer, signal));
+    }
+
+    async function httpGetBinaryIntoNow(path, targetBuffer, signal) {
+      const response = await fetch(`${BASE_URL}${path}`, {
+        method: "GET",
+        cache: "no-store",
+        signal
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} for ${path}`);
+      }
+
+      const reader = response.body.getReader();
+      let offset = 0;
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+
+        if (offset + value.byteLength > targetBuffer.byteLength) {
+          await reader.cancel();
+          throw new Error(`Response for ${path} exceeds the frame buffer`);
+        }
+
+        targetBuffer.set(value, offset);
+        offset += value.byteLength;
+      }
+
+      return offset;
+    }
+
+    function clearCanvas() {
+      const canvas = document.getElementById("hdmiCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function resetPageState() {
+      isConnected = false;
+      hdmiCaptureRunning = false;
+      hdmiFrameBufferIndex = 0;
+      updateSocketDisplay();
+      setFrameControlsEnabled(false);
+      updateHdmiCaptureButton(false);
+      clearCanvas();
+    }
+
+    async function handleServerLost(reason) {
+      if (!isConnected || resettingConnection) return;
+      resettingConnection = true;
+
+      stopStatusPolling();
+      log(reason, "error");
+
+      /* Flush the connection: abort every in-flight and queued request so the
+       * browser drops its TCP connection(s) to the board. */
+      sessionController.abort();
+      sessionController = new AbortController();
+      requestQueue = Promise.resolve();
+
+      /* Reset the page immediately. */
+      resetPageState();
+
+      /* Best-effort disconnect signal (outside the queue, with its own timeout). */
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), DISCONNECT_TIMEOUT_MS);
+      try {
+        log("Sending /disconnect ...");
+        await fetch(`${BASE_URL}/disconnect`, {
+          method: "GET",
+          cache: "no-store",
+          signal: controller.signal
+        });
+        log("Disconnect signal sent. Page reset - press Connect to reconnect.");
+      } catch (error) {
+        log(`Disconnect signal not acknowledged: ${error.message}. Page reset.`, "error");
+      } finally {
+        clearTimeout(timer);
+        resettingConnection = false;
+      }
+    }
+
+    async function checkServerStatus() {
+      if (!isConnected || statusInFlight || resettingConnection) return;
+
+      statusInFlight = true;
+      const sessionSignal = sessionController.signal;
+      let timedOut = false;
+
+      try {
+        await runExclusive(async () => {
+          const controller = new AbortController();
+          const onSessionAbort = () => controller.abort();
+          sessionSignal.addEventListener("abort", onSessionAbort, { once: true });
+          const timer = setTimeout(() => {
+            timedOut = true;
+            controller.abort();
+          }, STATUS_TIMEOUT_MS);
+
+          try {
+            const response = await fetch(`${BASE_URL}/status`, {
+              method: "GET",
+              cache: "no-store",
+              signal: controller.signal
+            });
+
+            if (!response.ok) {
+              throw new Error(`HTTP ${response.status} for /status`);
+            }
+
+            await response.text();
+          } finally {
+            clearTimeout(timer);
+            sessionSignal.removeEventListener("abort", onSessionAbort);
+          }
+        });
+      } catch (error) {
+        if (!sessionSignal.aborted) {
+          await handleServerLost(
+            timedOut
+              ? `Server did not reply to /status within ${STATUS_TIMEOUT_MS / 1000} s`
+              : `Server status check failed: ${error.message}`
+          );
+        }
+      } finally {
+        statusInFlight = false;
+      }
+    }
+
+    function startStatusPolling() {
+      stopStatusPolling();
+      statusTimer = setInterval(checkServerStatus, STATUS_INTERVAL_MS);
+    }
+
+    function stopStatusPolling() {
+      if (statusTimer !== null) {
+        clearInterval(statusTimer);
+        statusTimer = null;
+      }
+    }
+
+    async function connectSocket() {
+      try {
+        log(`Connecting to http://${HOST}:${PORT} ...`);
+        await httpGet("/connect");
+
+        isConnected = true;
+        updateSocketDisplay();
+        setFrameControlsEnabled(true);
+        log(`Connection established to ${HOST}:${PORT}`);
+
+        startStatusPolling();
+      } catch (error) {
+        isConnected = false;
+        updateSocketDisplay();
+        setFrameControlsEnabled(false);
+        hdmiCaptureRunning = false;
+        updateHdmiCaptureButton(false);
+        clearCanvas();
+        log(`Connection failed: ${error.message}`, "error");
+      }
+    }
+
+    async function disconnectSocket() {
+      stopStatusPolling();
+      isConnected = false;
+      updateSocketDisplay();
+      setFrameControlsEnabled(false);
+      hdmiCaptureRunning = false;
+      updateHdmiCaptureButton(false);
+
+      try {
+        log(`Disconnecting from http://${HOST}:${PORT} ...`);
+        await httpGet("/disconnect");
+      } catch (error) {
+        log(`Disconnect request failed: ${error.message}`, "error");
+      } finally {
+        isConnected = false;
+        updateSocketDisplay();
+        hdmiCaptureRunning = false;
+        updateHdmiCaptureButton(false);
+        clearCanvas();
+        log(`Disconnected from ${HOST}:${PORT}`);
+      }
+    }
+
+    socketToggleBtn.addEventListener("click", async () => {
+      if (resettingConnection) {
+        log("Connection is being reset, please wait.", "error");
+        return;
+      }
+
+      if (!isConnected) {
+        await connectSocket();
+      } else {
+        await disconnectSocket();
+      }
+    });
+
+    function displayRgbImage(buffer) {
+      const rgb = buffer instanceof Uint8Array
+        ? buffer
+        : new Uint8Array(buffer);
+
+      if (rgb.length !== FRAME_SIZE) {
+        throw new Error(`Invalid image size: got ${rgb.length}, expected ${FRAME_SIZE}`);
+      }
+
+      const rgba = new Uint8ClampedArray(FRAME_WIDTH * FRAME_HEIGHT * 4);
+
+      let src = 0;
+      let dst = 0;
+
+      while (src < rgb.length) {
+        rgba[dst++] = rgb[src++];
+        rgba[dst++] = rgb[src++];
+        rgba[dst++] = rgb[src++];
+        rgba[dst++] = 255;
+      }
+
+      const canvas = document.getElementById("hdmiCanvas");
+      const ctx = canvas.getContext("2d");
+      const imageData = new ImageData(rgba, FRAME_WIDTH, FRAME_HEIGHT);
+      ctx.putImageData(imageData, 0, 0);
+    }
+
+    function updateHdmiCaptureButton(running) {
+      const clockIndicator = document.getElementById("clockIndicator");
+      clockIndicator.classList.toggle("is-on", running);
+      clockIndicator.classList.toggle("is-off", !running);
+      clockIndicator.setAttribute("aria-label", `${running ? "Stop" : "Start"} capture`);
+      clockIndicator.title = `${running ? "Stop" : "Start"} capture`;
+
+      document.querySelectorAll(".hdmi-capture-control").forEach((button) => {
+        button.classList.toggle("btn-capture-active", running);
+        button.classList.toggle("btn-capture-idle", !running);
+        button.textContent = running ? "Stop Capture" : "Start Capture";
+      });
+      setBarControlsEnabled(isConnected && !running);
+    }
+
+    async function waitForHdmiReady(maxAttempts = 40, delayMs = 250) {
+      for (let i = 0; i < maxAttempts; i++) {
+        const text = (await httpGet("/clock/ready")).trim().toLowerCase();
+
+        if (text === "true") {
+          return true;
+        }
+
+        await new Promise((resolve) => setTimeout(resolve, delayMs));
+      }
+
+      return false;
+    }
+
+    async function triggerHdmiCapture() {
+      if (!isConnected) {
+        log("Cannot control image frames: connection is OFF", "error");
+        return;
+      }
+
+      if (hdmiCaptureRunning) {
+        hdmiCaptureRunning = false;
+        updateHdmiCaptureButton(false);
+        log("Stopping continuous HDMI frame capture...");
+        return;
+      }
+
+      if (barCaptureTaskActive) {
+        log("Wait for the Pattern frame request to finish before starting Clock capture.", "error");
+        return;
+      }
+
+      if (hdmiCaptureTaskActive) {
+        log("Waiting for the current HDMI frame request to finish.");
+        return;
+      }
+
+      hdmiCaptureRunning = true;
+      hdmiCaptureTaskActive = true;
+      updateHdmiCaptureButton(true);
+
+      try {
+        log("HDMI start -> ready -> frame loop started.");
+
+        // One-time 50 ms delay per button press, before the first frame request
+        await new Promise((resolve) => setTimeout(resolve, 50));
+
+        while (hdmiCaptureRunning && isConnected) {
+          await httpGet("/clock/start");
+          if (!hdmiCaptureRunning) break;
+
+          const ready = await waitForHdmiReady();
+          if (!hdmiCaptureRunning) break;
+
+          if (!ready) {
+            throw new Error("HDMI frame was not ready in time");
+          }
+
+          const frameBuffer = hdmiFrameBuffers[hdmiFrameBufferIndex];
+          const receivedBytes = await httpGetBinaryInto(
+            "/clock/frame",
+            frameBuffer
+          );
+
+          if (receivedBytes !== FRAME_SIZE) {
+            throw new Error(
+              `Unexpected HDMI frame size: expected ${FRAME_SIZE}, got ${receivedBytes}`
+            );
+          }
+
+          displayRgbImage(frameBuffer);
+          log(
+            `Received and displayed HDMI frame in buffer ${hdmiFrameBufferIndex + 1}: ` +
+            `${receivedBytes} bytes`
+          );
+
+          hdmiFrameBufferIndex =
+            (hdmiFrameBufferIndex + 1) % hdmiFrameBuffers.length;
+
+          // await new Promise((resolve) => setTimeout(resolve, 1000));
+        }
+      } catch (error) {
+        if (!resettingConnection) {
+          log(`HDMI capture failed: ${error.message}`, "error");
+        }
+      } finally {
+        hdmiCaptureRunning = false;
+        hdmiCaptureTaskActive = false;
+        updateHdmiCaptureButton(false);
+      }
+    }
+
+    async function captureBarFrame(barNumber) {
+      const button = document.getElementById(`bar${barNumber}CaptureBtn`);
+      const mode = barNumber === 2
+        ? "rgb"
+        : barNumber === 4
+          ? "focus"
+          : document.getElementById(`bar${barNumber}Mode`).value;
+
+      if (!isConnected) {
+        log(`Cannot Pattern ${barNumber}: connection is OFF`, "error");
+        return;
+      }
+
+      if (hdmiCaptureRunning) {
+        log(`Cannot Pattern ${barNumber} while Clock capture is running`, "error");
+        return;
+      }
+
+      if (barCaptureTaskActive) {
+        log("A Pattern frame request is already in progress.", "error");
+        return;
+      }
+
+      const endpoint = `/bar${barNumber}/${mode}`;
+      barCaptureTaskActive = true;
+      setBarControlsEnabled(false);
+      button.textContent = `Capturing ..`;
+
+      try {
+        log(`Requesting Pattern ${barNumber} frame with ${mode.toUpperCase()} mode...`);
+        const frameBuffer = hdmiFrameBuffers[hdmiFrameBufferIndex];
+        const receivedBytes = await httpGetBinaryInto(endpoint, frameBuffer);
+
+        if (receivedBytes !== FRAME_SIZE) {
+          throw new Error(
+            `Unexpected Pattern ${barNumber} frame size: expected ${FRAME_SIZE}, got ${receivedBytes}`
+          );
+        }
+
+        displayRgbImage(frameBuffer);
+        hdmiFrameBufferIndex = (hdmiFrameBufferIndex + 1) % hdmiFrameBuffers.length;
+        log(`Received and displayed Pattern ${barNumber} frame: ${receivedBytes} bytes`);
+      } catch (error) {
+        if (!resettingConnection) {
+          log(`Pattern ${barNumber} capture failed: ${error.message}`, "error");
+        }
+      } finally {
+        barCaptureTaskActive = false;
+        button.textContent = `Capture`;
+        setBarControlsEnabled(isConnected && !hdmiCaptureRunning);
+      }
+    }
+
+    updateSocketDisplay();
+    clearCanvas();
+    log("HTTP client page loaded");
+    log(`Configured target: http://${HOST}:${PORT}`);
+  </script>
+</body>
+</html>>
+

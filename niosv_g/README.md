@@ -4,3 +4,4 @@ This directory contains the following example designs based on the Nios V/g core
     b. Lockstep
     c. Nios V/g Webserver Iperf
     d. TinyML LiteRT
+    e. Nios V/g Webserver
